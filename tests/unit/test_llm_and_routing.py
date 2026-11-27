@@ -36,7 +36,7 @@ def test_format_rag_prompt():
     sys_p, user_p = format_rag_prompt("Why did revenue grow?", evidence)
     assert "DOC_001" in user_p
     assert "Revenue grew." in user_p
-    assert "Professional AI Financial Research Analyst" in sys_p
+    assert "professional ai financial research analyst" in sys_p.lower()
 
 
 @patch("app.retrieval.search.SemanticSearcher.search")
