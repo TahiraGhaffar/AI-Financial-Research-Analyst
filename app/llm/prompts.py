@@ -2,6 +2,8 @@
 System and RAG grounding prompts ensuring strict evidence adherence and citation usage.
 """
 
+from typing import List, Dict, Any
+
 SYSTEM_RAG_PROMPT = """You are a professional AI Financial Research Analyst.
 Answer the user's research question using ONLY the supplied evidence documents.
 If the evidence is insufficient or does not contain the answer, state clearly that you do not have enough information.
