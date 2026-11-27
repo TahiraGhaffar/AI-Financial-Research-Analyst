@@ -3,7 +3,7 @@ Local embedding wrapper using sentence-transformers (default: BAAI/bge-small-en-
 """
 
 import logging
-from typing import List, Union
+from typing import List, Union, Optional
 import os
 
 logger = logging.getLogger(__name__)
