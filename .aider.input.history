@@ -56,3 +56,45 @@
 +5. Unit tests under `tests/unit/` for HTML/text cleaning, chunk sizing/overlap/metadata propagation, and repository/model logic (using an in-memory SQLite or mocked session for offline unit tests so tests do not require a live PostgreSQL server).
 +
 +After making the changes, run `python -m pytest` and show commands for running Alembic migrations and smoke-testing cleaning and chunking locally.
+
+# 2026-11-27 20:28:37.490957
++Read AI_Financial_Research_Analyst_Project.md for architectural context, and build ONLY Phases 8, 9, 10, and 11 (local embeddings via sentence-transformers, Qdrant vector store with metadata filtering, basic top-10 semantic retrieval, and reranking via BAAI/bge-reranker-base). Do not implement Ollama LLM generation, citations/routing, LangGraph agents, FastAPI routes, or later phases yet.
++
++Create and wire up:
++1. Update `requirements.txt` (or `pyproject.toml`) with `sentence-transformers`, `qdrant-client`, and `torch` (or required runtime deps for local embeddings and cross-encoder reranking).
++2. `app/retrieval/embeddings.py`:
++   - Implement a local embedding wrapper defaulting to `BAAI/bge-small-en-v1.5` (configurable via environment/settings), supporting batch encoding of document chunks and single/batch query encoding with clean error handling and lazy model loading.
++3. `app/retrieval/vector_store.py`:
++   - Implement a Qdrant client wrapper configured via `QDRANT_URL` / host+port from environment variables (supporting local Qdrant/Docker or in-memory/local mode for unit tests).
++   - Ensure collection creation/idempotency with the right vector dimension for the embedding model.
++   - Upsert chunk points storing vector + chunk text + rich payload metadata (`ticker`, `company`, `source`, `document_type`, `published_at`, `document_id`, `url`, `section`, `chunk_index`).
++   - Support metadata filtering (e.g., by `ticker`, `document_type`, date/published_at range, or `source`).
++4. `app/retrieval/search.py`:
++   - Implement semantic retrieval (`question` -> query embedding -> Qdrant similarity search with optional metadata filters -> top-K candidates, defaulting to top 10 for basic retrieval) without using an LLM yet.
++5. `app/retrieval/reranker.py`:
++   - Implement a cross-encoder reranker defaulting to `BAAI/bge-reranker-base` (configurable via settings, with lazy loading and a clean fallback/mockable interface when offline in tests).
++   - Take a query + candidate chunks (e.g., top 20 from vector search), score/rerank pairs, and return the top N chunks (defaulting to top 5) with relevance scores preserved.
++6. Unit/integration tests under `tests/unit/` (and `tests/integration/` where appropriate) covering embedding shape/normalization or mocking, Qdrant payload/filter construction and upsert/search behavior, and reranker ordering/top-K truncation without requiring external network access during unit runs.
++
++After making the changes, run `python -m pytest` and show commands to test embeddings, Qdrant indexing/search, and reranking locally.
+
+# 2026-11-27 21:08:14.800250
++Read AI_Financial_Research_Analyst_Project.md for architectural context, and build ONLY Phases 12, 13, 14, and 15 (Ollama local LLM client, grounded RAG generation, deterministic citation system with DOC_001 IDs, and query routing across RAG, SQL, and Market Data). Do not implement LangGraph agents, verification loops, financial math tools, FastAPI endpoints, Next.js UI, Redis, Langfuse, Docker Compose, or later phases yet.
++
++Create and wire up:
++1. Update `requirements.txt` (or `pyproject.toml`) if needed for HTTP calls / configuration (`httpx` / `pydantic-settings` or similar lightweight dependencies; keep Ollama as the default local LLM without requiring paid cloud APIs).
++2. `app/llm/client.py` and `app/llm/prompts.py`:
++   - Implement an Ollama client (`OLLAMA_BASE_URL` and `OLLAMA_MODEL` from env/settings with sensible defaults) supporting chat/completion requests, timeouts, retries/error handling, and a clean mockable/injectable interface for offline unit testing.
++   - Define structured system and RAG grounding prompts in `app/llm/prompts.py` instructing the model to rely only on supplied evidence, state clearly when evidence is insufficient, avoid inventing facts, and cite evidence IDs (`[DOC_001]`, etc.).
++3. Deterministic Citation System (e.g., `app/retrieval/citations.py` or integrated cleanly with `app/llm/`):
++   - Assign deterministic source IDs (`DOC_001`, `DOC_002`, ...) to retrieved evidence items prior to generation.
++   - Map those IDs back to structured metadata (`id`, `title`, `source`, `url`, `published_at`) in the response payload so the LLM never invents citations.
++4. Query Router (e.g., `app/retrieval/router.py` or `app/llm/router.py`):
++   - Classify user questions into routing targets such as `rag`, `market_data`, `sql`, or combined (`rag_and_market`), using a deterministic rules/keyword baseline plus optional Ollama classification fallback so it works predictably and is easy to unit test offline.
++5. A clean RAG pipeline helper/orchestrator module (e.g., `app/llm/rag.py`) that routes/retrieves (optionally reranking), assigns `DOC_001` IDs, calls the Ollama client, and returns a structured result with `answer`, `sources`, `route`, and `confidence`/status.
++6. Unit tests under `tests/unit/` covering prompt formatting, deterministic `DOC_001` ID assignment and source mapping, query routing decisions, and RAG generation with a mocked LLM client (no live Ollama server required for unit tests).
++
++After making the changes, run `python -m pytest` and show commands to test Ollama connectivity and run a sample RAG query locally.
+
+# 2026-11-27 21:16:09.050866
++In `tests/unit/test_llm_and_routing.py`, update `test_format_rag_prompt` to do a case-insensitive check (e.g., `"professional ai financial research analyst" in sys_p.lower()`) so minor capitalization tweaks in `app/llm/prompts.py` do not break the test. Then run `python -m pytest`.
