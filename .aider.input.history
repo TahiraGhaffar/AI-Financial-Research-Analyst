@@ -17,3 +17,24 @@
 +5. A basic unit test in `tests/unit/test_fetch_company_news.py` verifying schema validation and JSON output handling.
 +
 +After creating/updating the files, run `pytest` and show me how to run `fetch_company_news.py` to verify it works.
+
+# 2026-11-27 19:01:31.712388
++Read AI_Financial_Research_Analyst_Project.md for architectural context, and build ONLY Phases 2, 3, and 4 (News via RSS, SEC EDGAR filings, and market data). Do not implement PostgreSQL models, embeddings, Qdrant, LLM agents, or later phases yet.
++
++Create and wire up:
++1. Update `requirements.txt` (or `pyproject.toml`) with `feedparser`, `beautifulsoup4`, `yfinance`, and `pandas` alongside existing dependencies.
++2. `app/ingestion/news.py`:
++   - Define a generic `NewsSource` base interface (`fetch() -> list[dict]` or typed Pydantic/dict records).
++   - Implement at least two concrete RSS/news sources (e.g., Yahoo Finance RSS and a configurable/public RSS feed source) without hardcoding dependence on a single site.
++   - Normalize outputs with `title`, `source`, `published_at`, `url`, and `content`, handling network/feed errors gracefully with logging.
++3. `app/ingestion/sec.py`:
++   - Fetch public SEC EDGAR submissions/filings (`10-K`, `10-Q`, `8-K`) for a given ticker/CIK using a descriptive `User-Agent` header (`CompanyName contact@domain.com`) and polite rate limiting/backoff.
++   - Extract `company`, `ticker`, `filing_type`, `filing_date`, `url`, and `text` while keeping document metadata separate from chunking logic.
++4. `app/ingestion/market.py`:
++   - Fetch market OHLCV price history and quote info via `yfinance` for a ticker and date range/period, returning structured records (`ticker`, `timestamp`, `open`, `high`, `low`, `close`, `volume`).
++   - Add a clear comment/docstring noting that structured market data belongs in SQL/PostgreSQL rather than the vector store.
++5. `app/ingestion/pipeline.py`:
++   - Provide a clean runner that orchestrates news, SEC filings, and market data ingestion for a given ticker and saves sample/raw outputs under `data/raw/`.
++6. Unit tests under `tests/unit/` covering `NewsSource` normalization, SEC metadata extraction, and market data shaping (mocking external network calls so tests run offline).
++
++After making the changes, run `pytest` and show sample commands to test each ingestion module locally.
