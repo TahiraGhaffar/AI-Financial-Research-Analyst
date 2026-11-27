@@ -98,3 +98,28 @@
 
 # 2026-11-27 21:16:09.050866
 +In `tests/unit/test_llm_and_routing.py`, update `test_format_rag_prompt` to do a case-insensitive check (e.g., `"professional ai financial research analyst" in sys_p.lower()`) so minor capitalization tweaks in `app/llm/prompts.py` do not break the test. Then run `python -m pytest`.
+
+# 2026-11-27 21:19:22.179878
++Read AI_Financial_Research_Analyst_Project.md for architectural context, and build ONLY Phases 16, 17, 18, and 19 (explicit tools, LangGraph agent state/workflow, claim verification step with retry/re-retrieval loop, and deterministic Python financial calculations). Do not implement FastAPI endpoints, Next.js UI, Redis, background schedulers, Langfuse, Docker Compose, or later phases yet.
++
++Create and wire up:
++1. Update `requirements.txt` (or `pyproject.toml`) with `langgraph` (1.x) and `langchain-core` (as needed for graph orchestration and typed tool definitions).
++2. `app/agents/tools.py`:
++   - Implement explicit, typed tools (with clean docstrings/schemas and injectable dependencies so they work in unit tests without live DB/Qdrant/Ollama/yfinance):
++     * `search_news(query, ticker, ...)`
++     * `get_stock_price(ticker, date=None, ...)`
++     * `get_price_history(ticker, start=None, end=None, ...)`
++     * `search_filings(ticker, filing_type=None, ...)`
++     * `search_financial_documents(query, ticker=None, ...)`
++   - Ensure tools return structured data/errors safely without allowing arbitrary shell/code execution.
++3. Deterministic Financial Reasoning (e.g., `app/agents/calculations.py` or in `app/agents/tools.py` + `app/agents/graph.py`):
++   - Compute deterministic metrics in Python code rather than relying on the LLM to do arithmetic: percentage price change `((new_price - old_price) / old_price) * 100`, period high/low/average, returns, volatility/drawdown basics, and clean handling of division-by-zero or missing series.
++   - Pass verified Python calculation outputs into state/context so the LLM explains the numbers rather than calculating them blindly.
++4. `app/agents/state.py` and `app/agents/graph.py`:
++   - Define the LangGraph state schema (`question`, `ticker`, `intent`, `retrieved_documents`, `market_data`, `calculations`, `sources`, `draft_answer`, `verification_result`, `retry_count`, `max_retries`, etc.).
++   - Build a `StateGraph` workflow covering: understand/route question -> select/execute tools & retrieve evidence + run deterministic calculations -> evaluate/generate grounded answer with `[DOC_001]` citations -> verify claims against evidence -> if unsupported claims exist and `retry_count < max_retries`, loop back for additional retrieval/regeneration, else finalize.
++5. Verification step (e.g., `app/agents/verifier.py` or node inside `app/agents/graph.py`):
++   - Check key claims in the draft answer against supplied evidence/market data, returning structured verification status (`is_supported`, `unsupported_claims`, `notes`) with a clean mockable/heuristic fallback when no live LLM is attached in unit tests.
++6. Unit tests under `tests/unit/` covering explicit tool outputs, deterministic percentage/metric calculations, LangGraph routing/generation/verification flow, and the verification retry loop on unsupported claims (all runnable offline with mocks/fixtures).
++
++After making the changes, run `python -m pytest` and show a short example script or command demonstrating running the LangGraph agent locally.
