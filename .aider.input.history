@@ -1,0 +1,19 @@
+
+# 2026-11-27 17:54:57.787821
++no
+
+# 2026-11-27 18:08:46.488889
++Read AI_Financial_Research_Analyst_Project.md for architectural context, then implement Phase 1 (Python Foundation) only. Do not implement later phases yet.
++
++Create:
++1. `pyproject.toml` or `requirements.txt` with Python 3.11+ dependencies for Phase 1 (`requests`, `httpx`, `python-dotenv`, `pydantic`) plus clean dev/test tooling (`pytest`).
++2. `.env.example` with placeholders for optional API keys or RSS/endpoint config, and `.gitignore` suited for Python, virtual environments, `.env`, `data/raw/`, and `data/processed/`.
++3. Base directory structure matching the spec (`app/`, `data/raw/`, `data/processed/`, `data/evaluation/`, `tests/unit/`, `tests/integration/`, `tests/evaluation/`, `docker/`).
++4. `fetch_company_news.py` at the project root (or `app/ingestion/` with a root wrapper if helpful, keeping `fetch_company_news.py` runnable directly). It should:
++   - Use type hints, `logging`, `python-dotenv`, and a `pydantic` model for normalized news items (`title`, `source`, `published_at`, `url`, `content`).
++   - Accept CLI arguments (such as `--query` or `--ticker` and `--output` path defaulting under `data/raw/`).
++   - Fetch public financial/news items cleanly with proper `User-Agent` headers, timeouts, and error handling (with a fallback/sample fixture mode if a live endpoint blocks or times out, clearly logged).
++   - Save the output as formatted JSON matching the schema in Section 5.
++5. A basic unit test in `tests/unit/test_fetch_company_news.py` verifying schema validation and JSON output handling.
++
++After creating/updating the files, run `pytest` and show me how to run `fetch_company_news.py` to verify it works.
