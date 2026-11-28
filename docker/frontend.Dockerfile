@@ -19,7 +19,7 @@ COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/.next ./.next
 RUN mkdir -p /app/public
-COPY --from=builder /app/public ./public
+RUN if [ -d "/app/builder/public" ]; then cp -r /app/builder/public/* /app/public/; fi
 
 EXPOSE 3000
 
