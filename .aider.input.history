@@ -123,3 +123,24 @@
 +6. Unit tests under `tests/unit/` covering explicit tool outputs, deterministic percentage/metric calculations, LangGraph routing/generation/verification flow, and the verification retry loop on unsupported claims (all runnable offline with mocks/fixtures).
 +
 +After making the changes, run `python -m pytest` and show a short example script or command demonstrating running the LangGraph agent locally.
+
+# 2026-11-27 21:50:36.409089
++Read AI_Financial_Research_Analyst_Project.md for architectural context, and build ONLY Phases 20 and 27 (FastAPI backend API and Next.js + React + Tailwind CSS frontend). Do not implement Ragas/experiment harnesses, Redis caching, APScheduler background loops, Langfuse monitoring, Docker Compose, or later phases yet.
++
++Create and wire up:
++1. Update `requirements.txt` (or `pyproject.toml`) with `fastapi` and `uvicorn[standard]` (plus `python-multipart` if needed).
++2. FastAPI Backend (`app/main.py` and `app/api/routes_health.py`, `app/api/routes_chat.py`, `app/api/routes_documents.py`):
++   - `GET /api/health`: returns service status and basic dependency health/config summary (without requiring live external services to be running).
++   - `POST /api/chat`: accepts `{ "question": str, "ticker": str | None, "start_date": str | None, "end_date": str | None, "stream": bool | None }`, invokes the LangGraph agent / RAG orchestrator (with injectable/mockable service wiring for tests), and returns `{ "answer": str, "sources": [...], "market_data": {...}, "calculations": {...}, "confidence": float }` (plus optional SSE/streaming support if `stream=true` or a streaming helper endpoint).
++   - `POST /api/ingest`: triggers ingestion/indexing for a given ticker/source (supporting dry-run/sync invocation cleanly with injectable ingestion runner).
++   - `GET /api/companies`: lists known/ingested companies and tickers.
++   - `GET /api/articles`: lists ingested articles/documents with optional `ticker` and date filters.
++   - `GET /api/evaluations`: returns available evaluation metrics/results from `data/evaluation/` or a clean placeholder/summary structure so the API contract is ready for Phase 21.
++   - Configure CORS for local development (`http://localhost:3000`) and clean request/response validation via Pydantic.
++3. Next.js Frontend in `frontend/`:
++   - Initialize a clean Next.js (App Router) + React + TypeScript + Tailwind CSS project structure under `frontend/` (`package.json`, `tsconfig.json`, `next.config.*`, `app/layout.tsx`, `app/page.tsx`, components for chat/streaming, market data card, source cards, and clickable citations).
++   - Include a ticker/company selector, optional date filters, question input, answer display with clickable `[DOC_001]` source citations that highlight/scroll to or open the corresponding source card, and a market data summary panel.
++   - Point API calls to `NEXT_PUBLIC_API_BASE_URL` defaulting to `http://localhost:8000` with graceful fallback/error states when the backend or Ollama isn't running yet.
++4. Backend API tests under `tests/unit/` (and/or `tests/integration/`) using FastAPI `TestClient` to verify all required endpoints (`POST /api/chat`, `POST /api/ingest`, `GET /api/companies`, `GET /api/articles`, `GET /api/health`, `GET /api/evaluations`) and error handling without requiring external services.
++
++After making the changes, run `python -m pytest` and show commands to run the FastAPI server and Next.js dev server locally.
