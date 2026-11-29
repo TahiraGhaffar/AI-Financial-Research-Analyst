@@ -19,9 +19,9 @@ class VectorStoreManager:
         url = os.getenv("QDRANT_URL")
 
         if url:
-            self.client = QdrantClient(url=url)
+            self.client = QdrantClient(url=url, check_compatibility=False)
         else:
-            self.client = QdrantClient(host=host, port=port)
+            self.client = QdrantClient(host=host, port=port, check_compatibility=False)
 
     def ensure_collection(self, vector_size: int = 384):
         collections = self.client.get_collections().collections
@@ -87,18 +87,21 @@ class VectorStoreManager:
 
         query_filter = models.Filter(must=conditions) if conditions else None
 
-        results = self.client.search(
+        # Compatible with qdrant-client 1.20.x using query_points
+        search_result = self.client.query_points(
             collection_name=self.collection_name,
-            query_vector=query_vector,
+            query=query_vector,
             query_filter=query_filter,
             limit=top_k
         )
 
+        points = getattr(search_result, "points", search_result)
+
         retrieved = []
-        for res in results:
+        for res in points:
             retrieved.append({
-                "score": res.score,
-                "id": res.id,
-                **res.payload
+                "score": getattr(res, "score", 0.0),
+                "id": getattr(res, "id", None),
+                **(getattr(res, "payload", {}) or {})
             })
         return retrieved
