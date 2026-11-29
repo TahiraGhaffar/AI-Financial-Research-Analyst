@@ -25,7 +25,7 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:6333/readyz"]
+      test: ["CMD-SHELL", "nc -z localhost 6333 || wget --spider -q http://localhost:6333/readyz || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 5
