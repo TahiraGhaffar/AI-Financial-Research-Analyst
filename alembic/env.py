@@ -23,8 +23,14 @@ if config.config_file_name is not None:
 from app.database.models import Base
 target_metadata = Base.metadata
 
-# Override sqlalchemy.url with environment variable DATABASE_URL
-database_url = os.getenv("DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/financial_db")
+# Override sqlalchemy.url with environment variable DATABASE_URL or build from components
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    user = os.getenv("POSTGRES_USER", "postgres")
+    password = os.getenv("POSTGRES_PASSWORD", "postgres")
+    db = os.getenv("POSTGRES_DB", "financial_db")
+    database_url = f"postgresql+psycopg://{user}:{password}@localhost:5432/{db}"
+
 config.set_main_option("sqlalchemy.url", database_url)
 
 
