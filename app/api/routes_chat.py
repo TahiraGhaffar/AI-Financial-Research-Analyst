@@ -3,18 +3,20 @@ Chat and agent execution API routes.
 """
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from app.agents.graph import build_financial_agent_graph
+import logging
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
 class ChatRequest(BaseModel):
-    question: str
-    ticker: Optional[str] = None
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
+    question: str = Field(..., min_length=1, max_length=2000, description="Research question")
+    ticker: Optional[str] = Field(None, max_length=10, description="Stock ticker symbol")
+    start_date: Optional[str] = Field(None, max_length=20)
+    end_date: Optional[str] = Field(None, max_length=20)
     stream: Optional[bool] = False
 
 
@@ -55,4 +57,5 @@ def chat_endpoint(payload: ChatRequest):
             "route": res.get("intent", "rag")
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"Error processing chat request: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Error processing financial research query.")

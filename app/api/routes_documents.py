@@ -3,18 +3,20 @@ Documents, ingestion, companies, articles, and evaluation endpoints.
 """
 
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from pathlib import Path
 import json
+import logging
 from app.ingestion.pipeline import run_pipeline
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
 class IngestRequest(BaseModel):
-    ticker: str = "AAPL"
-    cik: str = "0000320193"
+    ticker: str = Field("AAPL", min_length=1, max_length=10)
+    cik: str = Field("0000320193", min_length=1, max_length=20)
 
 
 @router.post("/ingest")
@@ -23,7 +25,8 @@ def trigger_ingestion(payload: IngestRequest):
         run_pipeline(ticker=payload.ticker, cik=payload.cik)
         return {"status": "success", "message": f"Successfully ingested data for {payload.ticker}"}
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"Ingestion failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Ingestion pipeline execution failed.")
 
 
 @router.get("/companies")
@@ -36,7 +39,7 @@ def get_companies():
 
 
 @router.get("/articles")
-def get_articles(ticker: Optional[str] = None):
+def get_articles(ticker: Optional[str] = Query(None, max_length=10)):
     data_raw = Path("data/raw")
     articles = []
     if data_raw.exists():

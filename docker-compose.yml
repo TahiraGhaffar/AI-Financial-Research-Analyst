@@ -3,15 +3,15 @@ services:
     image: postgres:15-alpine
     container_name: financial_postgres
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-secure_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secure_password_change_me}
       POSTGRES_DB: ${POSTGRES_DB:-financial_db}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"${POSTGRES_USER:-postgres}\" -d \"${POSTGRES_DB:-financial_db}\""]
+      test: ["CMD-SHELL", "pg_isready -U \"${POSTGRES_USER:-secure_admin}\" -d \"${POSTGRES_DB:-financial_db}\""]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -58,10 +58,10 @@ services:
     ports:
       - "3030:3000"
     environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-financial_db}
-      - NEXTAUTH_SECRET=${LANGFUSE_SECRET:-my_secret_key_change_me}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-secure_admin}:${POSTGRES_PASSWORD:-secure_password_change_me}@postgres:5432/${POSTGRES_DB:-financial_db}
+      - NEXTAUTH_SECRET=${LANGFUSE_SECRET:-production_secret_key_change_me}
       - NEXTAUTH_URL=http://localhost:3000
-      - SALT=${LANGFUSE_SALT:-my_salt_change_me}
+      - SALT=${LANGFUSE_SALT:-production_salt_change_me}
     depends_on:
       postgres:
         condition: service_healthy
@@ -74,12 +74,13 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-financial_db}
+      - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER:-secure_admin}:${POSTGRES_PASSWORD:-secure_password_change_me}@postgres:5432/${POSTGRES_DB:-financial_db}
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
       - REDIS_URL=redis://redis:6379/0
       - OLLAMA_BASE_URL=http://ollama:11434
       - LANGFUSE_HOST=http://langfuse:3000
+      - ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
     depends_on:
       postgres:
         condition: service_healthy
