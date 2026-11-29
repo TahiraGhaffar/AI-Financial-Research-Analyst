@@ -24,6 +24,7 @@ MANIFEST
 
 # Environments
 .env
+.venv
 venv/
 ENV/
 env/
@@ -41,3 +42,9 @@ data/evaluation/*
 .pytest_cache/
 .coverage
 htmlcov/
+
+.aider*
+AI_Financial_Research_Analyst_Project.md
+
+frontend/node_modules/
+frontend/.next/
