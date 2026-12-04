@@ -49,9 +49,10 @@ def node_execute_tools(state: AgentState) -> AgentState:
 def node_generate_answer(state: AgentState) -> AgentState:
     pipeline = RAGPipeline()
     result = pipeline.run(question=state["question"], ticker=state.get("ticker"), top_k=5)
-    
+
     state["draft_answer"] = result["answer"]
     state["sources"] = result["sources"]
+    state["contexts"] = result.get("contexts", [])
     return state
 
 

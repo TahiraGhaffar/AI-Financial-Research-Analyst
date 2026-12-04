@@ -24,6 +24,7 @@ class ChatResponse(BaseModel):
     answer: str
     sources: List[Dict[str, Any]]
     market_data: List[Dict[str, Any]]
+    contexts: List[str] = []
     calculations: Dict[str, Any]
     confidence: float
     route: Optional[str] = None
@@ -41,6 +42,7 @@ def chat_endpoint(payload: ChatRequest):
             "market_data": [],
             "calculations": {},
             "sources": [],
+            "contexts": [],
             "draft_answer": "",
             "verification_result": {},
             "retry_count": 0,
@@ -51,6 +53,7 @@ def chat_endpoint(payload: ChatRequest):
         return {
             "answer": res.get("final_answer") or res.get("draft_answer", "No answer generated."),
             "sources": res.get("sources", []),
+            "contexts": res.get("contexts", []),
             "market_data": res.get("market_data", []),
             "calculations": res.get("calculations", {}),
             "confidence": 0.9 if res.get("sources") else 0.4,

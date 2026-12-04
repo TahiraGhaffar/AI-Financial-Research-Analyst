@@ -1,6 +1,8 @@
 """
 FastAPI application entry point for AI Financial Research Analyst.
 """
+from dotenv import load_dotenv
+load_dotenv()
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse

@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "experiment": "baseline",
+    "timestamp": "2026-12-01T08:03:04.310928",
+    "total_queries": 3,
+    "failure_rate": 1.0,
+    "avg_latency_s": 0.0,
+    "recall_at_k": 0.0,
+    "precision_at_k": 0.0,
+    "mrr": 0.0,
+    "citation_correctness": 0.0,
+    "faithfulness": null,
+    "answer_relevancy": null
+  },
+  "results": [
+    {
+      "index": 0,
+      "ticker": "NVDA",
+      "question": "What are NVIDIA's primary revenue drivers and key risk factors in its SEC filings?",
+      "status": "ERROR",
+      "latency_s": 0.0,
+      "failed": true,
+      "error": "Remote end closed connection without response",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "mrr": 0.0,
+      "citation_correctness": 0.0,
+      "faithfulness": null,
+      "answer_relevancy": null
+    },
+    {
+      "index": 1,
+      "ticker": "AAPL",
+      "question": "What are Apple's main revenue segments and key business risks?",
+      "status": "ERROR",
+      "latency_s": 0.0,
+      "failed": true,
+      "error": "Remote end closed connection without response",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "mrr": 0.0,
+      "citation_correctness": 0.0,
+      "faithfulness": null,
+      "answer_relevancy": null
+    },
+    {
+      "index": 2,
+      "ticker": "MSFT",
+      "question": "What are Microsoft's primary growth drivers and key risk factors?",
+      "status": "ERROR",
+      "latency_s": 0.0,
+      "failed": true,
+      "error": "Remote end closed connection without response",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "mrr": 0.0,
+      "citation_correctness": 0.0,
+      "faithfulness": null,
+      "answer_relevancy": null
+    }
+  ]
+}

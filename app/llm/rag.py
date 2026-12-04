@@ -57,9 +57,31 @@ class RAGPipeline:
         # 6. Generate answer via Ollama
         answer = self.llm_client.generate(prompt=user_prompt, system_prompt=system_prompt)
 
+        contexts = []
+        for item in annotated_candidates or []:
+            if isinstance(item, dict):
+                txt = (
+                    item.get("text")
+                    or item.get("page_content")
+                    or item.get("content")
+                    or item.get("chunk")
+                    or ""
+                )
+            else:
+                txt = (
+                    getattr(item, "text", None)
+                    or getattr(item, "page_content", None)
+                    or getattr(item, "content", None)
+                    or getattr(item, "chunk", None)
+                    or ""
+                )
+            if isinstance(txt, str) and txt.strip():
+                contexts.append(txt.strip()[:300])
+
         return {
             "answer": answer,
             "sources": sources_map,
+            "contexts": contexts,
             "route": route,
             "confidence": 0.9 if annotated_candidates else 0.3
         }

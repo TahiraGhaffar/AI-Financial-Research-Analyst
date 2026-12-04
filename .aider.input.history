@@ -222,3 +222,15 @@
 
 # 2026-11-29 11:22:12.963771
 +Inspect `alembic/env.py` and `alembic.ini`. Ensure `alembic/env.py` loads `.env` with `dotenv.load_dotenv()` and sets `sqlalchemy.url` from `os.getenv("DATABASE_URL")` or builds `postgresql+psycopg://\${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@localhost:5432/${POSTGRES_DB:-financial_db}` when running migrations.
+
+# 2026-11-29 12:02:14.049111
++Inspect the FastAPI application under `app/` and `docker-compose.yml` for security hardening: check CORS configuration, request payload/upload validation, HTTP timeouts, error handling (no raw stack traces leaked to clients), and non-default secret handling via `.env`. Implement clean improvements and add unit tests in `pytest`.
+
+# 2026-11-29 12:04:43.760745
++Inspect the RAG retrieval, prompt construction, and LLM generation modules in `app/`. Add prompt-injection defense by separating system instructions from untrusted retrieved context using clear structural boundaries, sanitizing/flagging adversarial instruction patterns in retrieved text, and adding `pytest` tests covering injected text inside retrieved documents.
+
+# 2026-11-29 15:40:03.495804
++Inspect all Qdrant client search calls in `app/` (including `app/agents/tools.py` and `app/retrieval/search.py`). Update `'QdrantClient' object has no attribute 'search'` compatibility for `qdrant-client` 1.20.x (using `query_points` and extracting `.points` cleanly so result fields/scores match expected structures), pass `check_compatibility=False` when initializing `QdrantClient` if helpful to avoid version warnings, and update/add `pytest` tests.
+
+# 2026-11-29 16:19:04.767265
++Inspect `app/ingestion/pipeline.py` and `app/retrieval/vector_store.py`. Ensure `run_pipeline()` chunks and embeds the ingested text/articles/filings using `BAAI/bge-small-en-v1.5` (384 dimensions, cosine distance), creates the `financial_documents` collection in Qdrant if it does not exist, and upserts points with `ticker`, `source`, and `text` in `payload` into `financial_documents` (compatible with `qdrant-client` 1.20.x). Also check `app/evaluation/` or `scripts/` and make sure the evaluation runner can execute against the live Qdrant collection and write results to `data/evaluation/summary.json`.

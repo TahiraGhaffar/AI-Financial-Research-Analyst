@@ -1,0 +1,158 @@
+{
+  "summary": {
+    "experiment": "baseline_rescored",
+    "timestamp": "2026-12-01T13:12:59.607153",
+    "total_queries": 3,
+    "failure_rate": 0.0,
+    "avg_latency_s": 234.5897,
+    "recall_at_k": 0.6667,
+    "precision_at_k": 0.6667,
+    "mrr": 0.6667,
+    "citation_correctness": 0.6667,
+    "faithfulness": NaN,
+    "answer_relevancy": 0.7477
+  },
+  "results": [
+    {
+      "index": 0,
+      "ticker": "NVDA",
+      "question": "What are NVIDIA's primary revenue drivers and key risk factors in its SEC filings?",
+      "answer": "Answer to Question:\n\n1. Primary Revenue Drivers:\n\nNVIDIA is primarily driven by the following primary revenue drivers:\n\na. Gaming and Consumer Electronics (CE) (inclusive of gaming consoles, mobile devices, and gaming peripherals)\nb. Data Center and AI (inclusive of servers, storage, and AI software)\nc. Data Center (inclusive of servers, storage, and AI software)\n\nNVIDIA's key risk factors in its SEC filings are:\n\na. Intellectual Property (IP) Risks: NVIDIA is vulnerable to intellectual property infringement and patent infringement lawsuits due to the vast amount of intellectual property protected by NVIDIA's patents.\nb. Competition: NVIDIA faces stiff competition in the gaming and consumer electronics markets, which may result in a decline in sales.\nc. Gaming Market: NVIDIA's gaming products are highly competitive, and there is no guarantee that the market will remain healthy.\nd. Data Center Market: NVIDIA's data center products are highly specialized, and there is a limited number of customers in this market.\ne. AI Market: NVIDIA's AI products are highly specialized, and there is a limited number of customers in this market.\n\n2. Key Risk Factors:\n\na. Intellectual Property Risks: NVIDIA is vulnerable to intellectual property infringement and patent infringement lawsuits due to the vast amount of intellectual property protected by NVIDIA's patents.\nb. Competition: NVIDIA faces stiff competition in the gaming and consumer electronics markets, which may result in a decline in sales.\nc. Gaming Market: NVIDIA's gaming products are highly competitive, and there is no guarantee that the market will remain healthy.\nd. Data Center Market: NVIDIA's data center products are highly specialized, and there is a limited number of customers in this market.\ne. AI Market: NVIDIA's AI products are highly specialized, and there is a limited number of customers in this market.",
+      "sources": [],
+      "contexts": [],
+      "status": 200,
+      "latency_s": 139.834,
+      "failed": false,
+      "source_count": 0,
+      "context_count": 0,
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "mrr": 0.0,
+      "citation_correctness": 0.0,
+      "faithfulness": null,
+      "answer_relevancy": 0.8184
+    },
+    {
+      "index": 1,
+      "ticker": "AAPL",
+      "question": "What are Apple's main revenue segments and key business risks?",
+      "answer": "[DOC_001] Title: No Title | Source: SEC EDGA | Date: 2018-08-01\nContent: Filing 10-Q submitted on 2018-08-01 for Apple Inc.\n\n[DOC_002] Title: No Title | Source: SEC EDGA | Date: 2018-05-02\nContent: Filing 10-Q submitted on 2018-05-02 for Apple Inc.\n\n[DOC_003] Title: No Title | Source: SEC EDGA | Date: 2015-12-17\nContent: Filing 8-K submitted on 2015-12-17 for Apple Inc.\n\n[DOC_004] Title: No Title | Source: SEC EDGA | Date: 2017-05-03\nContent: Filing 10-Q submitted on 2017-05-03 for Apple Inc.\n\n[DOC_005] Title: No Title | Source: SEC EDGA | Date: 2017-02-01\nContent: Filing 10-Q submitted on 2017-02-01 for Apple Inc.\n\nCitation: [DOC_001]\n```\n\nNote the citation of the 10-Q filing for Apple Inc. Based on the above evidence.",
+      "sources": [
+        {
+          "id": "DOC_001",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000100/a10-qq320186302018.htm",
+          "published_at": "2018-08-01"
+        },
+        {
+          "id": "DOC_002",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000070/a10-qq220183312018.htm",
+          "published_at": "2018-05-02"
+        },
+        {
+          "id": "DOC_003",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312515406279/d107635d8k.htm",
+          "published_at": "2015-12-17"
+        },
+        {
+          "id": "DOC_004",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000162828017004790/a10-qq22017412017.htm",
+          "published_at": "2017-05-03"
+        },
+        {
+          "id": "DOC_005",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000162828017000717/a10-qq1201712312016.htm",
+          "published_at": "2017-02-01"
+        }
+      ],
+      "contexts": [
+        "Filing 10-Q submitted on 2018-08-01 for Apple Inc..",
+        "Filing 10-Q submitted on 2018-05-02 for Apple Inc..",
+        "Filing 8-K submitted on 2015-12-17 for Apple Inc..",
+        "Filing 10-Q submitted on 2017-05-03 for Apple Inc..",
+        "Filing 10-Q submitted on 2017-02-01 for Apple Inc.."
+      ],
+      "status": 200,
+      "latency_s": 379.255,
+      "failed": false,
+      "source_count": 5,
+      "context_count": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "citation_correctness": 1.0,
+      "faithfulness": NaN,
+      "answer_relevancy": 0.4246
+    },
+    {
+      "index": 2,
+      "ticker": "MSFT",
+      "question": "What are Microsoft's primary growth drivers and key risk factors?",
+      "answer": "Question:\nWhat are Microsoft's primary growth drivers and key risk factors?\n\nProvided evidence:\n\n[DOC_001] Title: No Title | Source: SEC EDGA| Date: 2021-10-26\nContent: Filing 10-Q submitted on 2021-10-26 for MICROSOFT CORP.\n\n[DOC_002] Title: No Title | Source: SEC EDGA| Date: 2021-01-26\nContent: Filing 10-Q submitted on 2021-01-26 for MICROSOFT CORP.\n\n[DOC_003] Title: No Title | Source: SEC EDGA| Date: 2021-04-27\nContent: Filing 10-Q submitted on 2021-04-27 for MICROSOFT CORP.\n\n[DOC_004] Title: No Title | Source: SEC EDGA| Date: 2020-09-21\nContent: Filing 8-K submitted on 2020-09-21 for MICROSOFT CORP.\n\n[DOC_005] Title: No Title | Source: SEC EDGA| Date: 2021-01-26\nContent: Filing 8-K submitted on 2021-01-26 for MICROSOFT CORP.\n\n--- END UNTRUSTED EVIDENCE DOCUMENTS ---",
+      "sources": [
+        {
+          "id": "DOC_001",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021051992/msft-10q_20210930.htm",
+          "published_at": "2021-10-26"
+        },
+        {
+          "id": "DOC_002",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021002316/msft-10q_20201231.htm",
+          "published_at": "2021-01-26"
+        },
+        {
+          "id": "DOC_003",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021020891/msft-10q_20210331.htm",
+          "published_at": "2021-04-27"
+        },
+        {
+          "id": "DOC_004",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312520250163/d62084d8k.htm",
+          "published_at": "2020-09-21"
+        },
+        {
+          "id": "DOC_005",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521017683/d65802d8k.htm",
+          "published_at": "2021-01-26"
+        }
+      ],
+      "contexts": [
+        "Filing 10-Q submitted on 2021-10-26 for MICROSOFT CORP.",
+        "Filing 10-Q submitted on 2021-01-26 for MICROSOFT CORP.",
+        "Filing 10-Q submitted on 2021-04-27 for MICROSOFT CORP.",
+        "Filing 8-K submitted on 2020-09-21 for MICROSOFT CORP.",
+        "Filing 8-K submitted on 2021-01-26 for MICROSOFT CORP."
+      ],
+      "status": 200,
+      "latency_s": 184.68,
+      "failed": false,
+      "source_count": 5,
+      "context_count": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "citation_correctness": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 1.0
+    }
+  ]
+}

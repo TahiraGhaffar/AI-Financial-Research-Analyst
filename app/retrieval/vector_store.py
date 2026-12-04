@@ -88,20 +88,45 @@ class VectorStoreManager:
         query_filter = models.Filter(must=conditions) if conditions else None
 
         # Compatible with qdrant-client 1.20.x using query_points
-        search_result = self.client.query_points(
-            collection_name=self.collection_name,
-            query=query_vector,
-            query_filter=query_filter,
-            limit=top_k
-        )
+        # search_result = self.client.query_points(
+        #     collection_name=self.collection_name,
+        #     query=query_vector,
+        #     query_filter=query_filter,
+        #     limit=top_k
+        # )
 
-        points = getattr(search_result, "points", search_result)
+        # points = getattr(search_result, "points", search_result)
+
+        # retrieved = []
+        # for res in points:
+        #     retrieved.append({
+        #         "score": getattr(res, "score", 0.0),
+        #         "id": getattr(res, "id", None),
+        #         **(getattr(res, "payload", {}) or {})
+        #     })
+        # return retrieved
+
+        if hasattr(self.client, "query_points"):
+            search_result = self.client.query_points(
+                collection_name=self.collection_name,
+                query=query_vector,
+                query_filter=query_filter,
+                limit=top_k,
+            )
+            points = getattr(search_result, "points", search_result)
+        else:
+            points = self.client.search(
+                collection_name=self.collection_name,
+                query_vector=query_vector,
+                query_filter=query_filter,
+                limit=top_k,
+            )
 
         retrieved = []
         for res in points:
             retrieved.append({
                 "score": getattr(res, "score", 0.0),
                 "id": getattr(res, "id", None),
-                **(getattr(res, "payload", {}) or {})
+                **(getattr(res, "payload", {}) or {}),
             })
         return retrieved

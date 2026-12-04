@@ -1,0 +1,20 @@
+[
+  {
+    "question": "What are NVIDIA's primary revenue drivers and key risk factors in its SEC filings?",
+    "expected_source": "10-K",
+    "expected_answer": "NVIDIA's primary revenue driver is Data Center compute and networking, while key risks include supply chain concentration, export controls, and demand cyclicality.",
+    "ticker": "NVDA"
+  },
+  {
+    "question": "What are Apple's main revenue segments and key business risks?",
+    "expected_source": "10-K",
+    "expected_answer": "Apple's business spans iPhone, Mac, iPad, Wearables/Home/Accessories, and Services, facing intense competition, global supply chain dependencies, and regulatory/currency risks.",
+    "ticker": "AAPL"
+  },
+  {
+    "question": "What are Microsoft's primary growth drivers and key risk factors?",
+    "expected_source": "10-K",
+    "expected_answer": "Microsoft's growth is driven by Azure and cloud services, enterprise software, and AI adoption, with key risks around cybersecurity, cloud competition, and capital intensity.",
+    "ticker": "MSFT"
+  }
+]

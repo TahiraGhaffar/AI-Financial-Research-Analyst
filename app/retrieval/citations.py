@@ -28,6 +28,7 @@ def assign_citations(candidates: List[Dict[str, Any]]) -> tuple[List[Dict[str, A
             "source": candidate.get("source", "Unknown Source"),
             "url": candidate.get("url", ""),
             "published_at": candidate.get("published_at", "")
+            # "text": candidate.get("chunk_text[:2000]", "")  # <-- retrieved chunk text from Qdrant
         })
 
     return annotated_candidates, sources_map

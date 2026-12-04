@@ -43,8 +43,15 @@ data/evaluation/*
 .coverage
 htmlcov/
 
+#aider
 .aider*
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v4/cache.db-wal
 AI_Financial_Research_Analyst_Project.md
+
+#docker
+.dockerignore
 
 frontend/node_modules/
 frontend/.next/

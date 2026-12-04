@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "experiment": "baseline",
+    "timestamp": "2026-12-01T09:32:43.381075",
+    "total_queries": 3,
+    "failure_rate": 0.3333,
+    "avg_latency_s": 159.0253,
+    "recall_at_k": 0.6667,
+    "precision_at_k": 0.6667,
+    "mrr": 0.6667,
+    "citation_correctness": 0.6667,
+    "faithfulness": null,
+    "answer_relevancy": null
+  },
+  "results": [
+    {
+      "index": 0,
+      "ticker": "NVDA",
+      "question": "What are NVIDIA's primary revenue drivers and key risk factors in its SEC filings?",
+      "answer": "",
+      "sources": [],
+      "contexts": [],
+      "status": "ERROR",
+      "latency_s": 0.0,
+      "failed": true,
+      "error": "NameError: name 'http' is not defined",
+      "source_count": 0,
+      "context_count": 0,
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "mrr": 0.0,
+      "citation_correctness": 0.0,
+      "faithfulness": null,
+      "answer_relevancy": null
+    },
+    {
+      "index": 1,
+      "ticker": "AAPL",
+      "question": "What are Apple's main revenue segments and key business risks?",
+      "answer": "[DOC_001] Title: No Title | Source: SEC EDGA | Date: 2018-08-01\nContent: Filing 10-Q submitted on 2018-08-01 for Apple Inc.\n\n[DOC_002] Title: No Title | Source: SEC EDGA | Date: 2018-05-02\nContent: Filing 10-Q submitted on 2018-05-02 for Apple Inc.\n\n[DOC_003] Title: No Title | Source: SEC EDGA | Date: 2015-12-17\nContent: Filing 8-K submitted on 2015-12-17 for Apple Inc.\n\n[DOC_004] Title: No Title | Source: SEC EDGA | Date: 2017-05-03\nContent: Filing 10-Q submitted on 2017-05-03 for Apple Inc.\n\n[DOC_005] Title: No Title | Source: SEC EDGA | Date: 2017-02-01\nContent: Filing 10-Q submitted on 2017-02-01 for Apple Inc.\n\nCitation format: [DOC_XXX]",
+      "sources": [
+        {
+          "id": "DOC_001",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000100/a10-qq320186302018.htm",
+          "published_at": "2018-08-01"
+        },
+        {
+          "id": "DOC_002",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000070/a10-qq220183312018.htm",
+          "published_at": "2018-05-02"
+        },
+        {
+          "id": "DOC_003",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312515406279/d107635d8k.htm",
+          "published_at": "2015-12-17"
+        },
+        {
+          "id": "DOC_004",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000162828017004790/a10-qq22017412017.htm",
+          "published_at": "2017-05-03"
+        },
+        {
+          "id": "DOC_005",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000162828017000717/a10-qq1201712312016.htm",
+          "published_at": "2017-02-01"
+        }
+      ],
+      "contexts": [],
+      "status": 200,
+      "latency_s": 367.909,
+      "failed": false,
+      "source_count": 5,
+      "context_count": 0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "citation_correctness": 1.0,
+      "faithfulness": null,
+      "answer_relevancy": null
+    },
+    {
+      "index": 2,
+      "ticker": "MSFT",
+      "question": "What are Microsoft's primary growth drivers and key risk factors?",
+      "answer": "[DOC_001] Title: No Title | Source: SEC EDGARE | Date: 2021-10-26\nContent: Filing 10-Q submitted on 2021-10-26 for MICROSOFT COMPANY.\n\n[DOC_002] Title: No Title | Source: SEC EDGARE | Date: 2021-01-26\nContent: Filing 10-Q submitted on 2021-01-26 for MICROSOFT COMPANY.\n\n[DOC_003] Title: No Title | Source: SEC EDGARE | Date: 2021-04-27\nContent: Filing 10-Q submitted on 2021-04-27 for MICROSOFT COMPANY.\n\n[DOC_004] Title: No Title | Source: SEC EDGARE | Date: 2020-09-21\nContent: Filing 8-K submitted on 2020-09-21 for MICROSOFT COMPANY.\n\n[DOC_005] Title: No Title | Source: SEC EDGARE | Date: 2021-01-26\nContent: Filing 8-K submitted on 2021-01-26 for MICROSOFT COMPANY.\n--- END UNTRUSTED EVIDENCE DOCUMENTS ---\n\nUsing the above evidence, I can provide a comprehensive financial analysis of Microsoft's key growth drivers and key risk factors.\n\nFirst, Microsoft's key growth drivers are driven by its strategic focus on cloud computing, AI, and gaming, which have significant potential for growth. Microsoft has invested heavily in these areas and has been able to leverage its cloud computing platform, Azure, to build a robust ecosystem that provides significant revenue growth potential. Additionally, Microsoft has been able to gain significant market share in its gaming segment with the launch of Xbox and the acquisition of ZeniMax Media, which is expected to increase revenue and profitability for the company.\n\nHowever, there are also potential downsides to Microsoft's growth drivers. The company's cloud computing platform, Azure, faces competition from multiple cloud platforms, including Amazon Web Services (AWS) and Google Cloud. Additionally, Microsoft's gaming segment faces increased competition from other large game publishers and a declining user base. This can lead to declining revenue and profitability for Microsoft in the long run.\n\nFinally, Microsoft's risk factors include its investments in Microsoft Edge, a new web browser, and the potential for regulatory and legal challenges to its digital advertising practices. Additionally, Microsoft's dependence on the Windows operating system could pose challenges in an increasingly dominant Android operating system.\n\nOverall, while Microsoft has a robust set of growth drivers and key risk factors, the company's success in the long run will depend on its ability to balance these factors and address any potential challenges.",
+      "sources": [
+        {
+          "id": "DOC_001",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021051992/msft-10q_20210930.htm",
+          "published_at": "2021-10-26"
+        },
+        {
+          "id": "DOC_002",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021002316/msft-10q_20201231.htm",
+          "published_at": "2021-01-26"
+        },
+        {
+          "id": "DOC_003",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021020891/msft-10q_20210331.htm",
+          "published_at": "2021-04-27"
+        },
+        {
+          "id": "DOC_004",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312520250163/d62084d8k.htm",
+          "published_at": "2020-09-21"
+        },
+        {
+          "id": "DOC_005",
+          "title": "Financial Document",
+          "source": "SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521017683/d65802d8k.htm",
+          "published_at": "2021-01-26"
+        }
+      ],
+      "contexts": [],
+      "status": 200,
+      "latency_s": 109.167,
+      "failed": false,
+      "source_count": 5,
+      "context_count": 0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "citation_correctness": 1.0,
+      "faithfulness": null,
+      "answer_relevancy": null
+    }
+  ]
+}

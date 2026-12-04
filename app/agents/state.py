@@ -14,6 +14,7 @@ class AgentState(TypedDict):
     market_data: List[Dict[str, Any]]
     calculations: Dict[str, Any]
     sources: List[Dict[str, Any]]
+    contexts: List[str]
     draft_answer: str
     verification_result: Dict[str, Any]
     retry_count: int
